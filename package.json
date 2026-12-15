@@ -1,0 +1,19 @@
+{
+  "name": "panel-patch",
+  "version": "0.2.0",
+  "description": "Restore coverage after a reviewer withdraws from a community grant panel while retaining completed assignments.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "panel-patch": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

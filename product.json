@@ -1,0 +1,34 @@
+{
+  "name": "Panel Patch",
+  "slug": "panel-patch",
+  "job": "Restore coverage after a reviewer withdraws from a community grant panel while retaining completed assignments.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "A community grant panel loses one reviewer. Another suitable reader is full, but can move one unfinished application to a colleague. As panel chair, you need to see the smallest workable revision before approaching either person.",
+  "tables": {
+    "reviewers": "Enter a unique reviewer alias, active boolean, skills as topic labels separated by |, limit in total reviews and conflicts as application codes separated by | or blank.",
+    "applications": "Each application code has a single topic and required as a positive count of independent readers.",
+    "assignments": "One application and reviewer pair per assigned reading, with done as a boolean. Completed reviews count even after withdrawal."
+  },
+  "method": "Retain completed work and active assignments, flagging existing conflicts for review. Remove withdrawn unfinished readings. For each vacancy in application order try a direct eligible reader, then moving one unfinished assignment from a full eligible reader to a qualified colleague. Exclude conflicts and duplicate readers. Prefer fewer moves, lower resulting peak workload and then input order. Limit to 50 readers and 200 assignments.",
+  "handoff": "Inspect changes for proposed transfers, loads for adjusted counts, gaps for vacancies and flags for existing conflicts. Remove a proposed backup to compare alternatives before inviting reviewers.",
+  "limits": "Only declared conflicts and exact topic matches are available. Longer chains may exist. Previously completed work requires the chair’s judgment.",
+  "checks": "A full reader with one transferable reading can fill a vacancy through a colleague. A completed reading never moves. A conflicted reader receives no new assignment.",
+  "pilot": "Replay a withdrawal and compare vacancies left and readers contacted against the panel secretary’s manual revision.",
+  "review": {
+    "change": "Added reviewer totals for the revised roster and a follow-up for every concern flagged on the provisional panel.",
+    "guide": "Check revisedLoads for new totals, completed work and spare capacity. In concernReview use the repair and step numbers to find the transfer that cleared a concern.",
+    "test": "A chain moving B from R0 clears its conflict and topic mismatch at step two. R2 gains one reading while R3’s completed, over-limit reading stays flagged.",
+    "limit": "Flag status reflects the revised roster only. Retained completed reviews can still exceed limits or need conflict review."
+  },
+  "upgrade": {
+    "table": "chainCoverage",
+    "title": "Trace longer reviewer transfers",
+    "guide": "Compare missingBefore and missingAfter. Read chainSteps in repair and step order, then inspect revisedAssignments for retained conflicts and workload flags.",
+    "example": "If A needs a reader holding B, and the next reader holds C, move C to a third reader before transferring B and assigning A. A completed C blocks that route.",
+    "change": "Added a separate review roster using longer chains of unfinished transfers to address remaining vacancies.",
+    "limit": "Each repair uses a shortest available chain. The combined plan may involve more changes than a complete reallocation, and existing flags still need review."
+  },
+  "tip": "Review the remaining flags against final assignments. The resolved list identifies conflicts or topic mismatches cleared by a transfer."
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Kai can review parks proposals",
+  "note": "Kai adds Parks to their skills and can take application A directly. Rin keeps B, so the plan needs no transfer of an unfinished review.",
+  "input": {
+    "reviewers": [
+      {
+        "reviewer": "Alex",
+        "active": false,
+        "skills": "Parks|Library",
+        "limit": 2,
+        "conflicts": ""
+      },
+      {
+        "reviewer": "Rin",
+        "active": true,
+        "skills": "Parks|Library",
+        "limit": 1,
+        "conflicts": ""
+      },
+      {
+        "reviewer": "Kai",
+        "active": true,
+        "skills": "Library|Parks",
+        "limit": 2,
+        "conflicts": ""
+      },
+      {
+        "reviewer": "Mia",
+        "active": true,
+        "skills": "Parks",
+        "limit": 2,
+        "conflicts": "A"
+      }
+    ],
+    "applications": [
+      {
+        "application": "A",
+        "topic": "Parks",
+        "required": 1
+      },
+      {
+        "application": "B",
+        "topic": "Library",
+        "required": 2
+      }
+    ],
+    "assignments": [
+      {
+        "application": "A",
+        "reviewer": "Alex",
+        "done": false
+      },
+      {
+        "application": "B",
+        "reviewer": "Rin",
+        "done": false
+      },
+      {
+        "application": "B",
+        "reviewer": "Alex",
+        "done": true
+      }
+    ]
+  },
+  "table": "changes",
+  "expected": [
+    {
+      "application": "A",
+      "from": "Alex",
+      "to": "",
+      "reason": "Withdrawn"
+    },
+    {
+      "application": "A",
+      "from": "",
+      "to": "Kai",
+      "reason": "Fill vacancy"
+    }
+  ]
+}

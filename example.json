@@ -1,0 +1,61 @@
+{
+  "reviewers": [
+    {
+      "reviewer": "Alex",
+      "active": false,
+      "skills": "Parks|Library",
+      "limit": 2,
+      "conflicts": ""
+    },
+    {
+      "reviewer": "Rin",
+      "active": true,
+      "skills": "Parks|Library",
+      "limit": 1,
+      "conflicts": ""
+    },
+    {
+      "reviewer": "Kai",
+      "active": true,
+      "skills": "Library",
+      "limit": 2,
+      "conflicts": ""
+    },
+    {
+      "reviewer": "Mia",
+      "active": true,
+      "skills": "Parks",
+      "limit": 2,
+      "conflicts": "A"
+    }
+  ],
+  "applications": [
+    {
+      "application": "A",
+      "topic": "Parks",
+      "required": 1
+    },
+    {
+      "application": "B",
+      "topic": "Library",
+      "required": 2
+    }
+  ],
+  "assignments": [
+    {
+      "application": "A",
+      "reviewer": "Alex",
+      "done": false
+    },
+    {
+      "application": "B",
+      "reviewer": "Rin",
+      "done": false
+    },
+    {
+      "application": "B",
+      "reviewer": "Alex",
+      "done": true
+    }
+  ]
+}
